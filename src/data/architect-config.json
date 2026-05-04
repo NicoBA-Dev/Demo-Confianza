@@ -1,0 +1,133 @@
+{
+  "business": {
+    "name": "Alejandro Benavidez",
+    "specialty": "Arquitecto Certificado",
+    "experience_line": "20 años construyendo espacios que perduran",
+    "whatsapp_number": "59170000000",
+    "whatsapp_message": "Hola, deseo solicitar una consulta profesional para un proyecto residencial.",
+    "location": "Cochabamba, Bolivia",
+    "socials": {
+      "instagram": "https://instagram.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  "theme": {
+    "mode": "dark",
+    "variables": {
+      "--background": "#1A1A1A",
+      "--foreground": "#F7F4EF",
+      "--primary": "#0D4A45",
+      "--primary-foreground": "#F7F4EF",
+      "--accent": "#C9A96E",
+      "--accent-foreground": "#1A1A1A",
+      "--muted": "#8C8C8C",
+      "--card": "#242424",
+      "--border": "#27272a",
+      "--font-heading": "'Playfair Display', serif",
+      "--font-body": "'Inter', sans-serif"
+    }
+  },
+  "seo": {
+    "title": "Alejandro Benavidez | Arquitectura de Prestigio",
+    "description": "Transformando espacios en legados. Especialista en arquitectura rústica moderna.",
+    "favicon_emoji": "🏛️"
+  },
+  "hero": {
+    "button_primary": "Consultar Proyecto",
+    "button_secondary": "Ver Trayectoria",
+    "professional_photo": "https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "stats": [
+      {
+        "label": "años",
+        "value": "18"
+      },
+      {
+        "label": "obras",
+        "value": "340"
+      },
+      {
+        "label": "premios",
+        "value": "12"
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "institution": "Colegio de Arquitectos",
+      "role": "Miembro Federado",
+      "year": "2010"
+    },
+    {
+      "institution": "UPB Cochabamba",
+      "role": "Master en Diseño Residencial",
+      "year": "2015"
+    },
+    {
+      "institution": "Certificación BIM",
+      "role": "Especialista Senior",
+      "year": "2018"
+    },
+    {
+      "institution": "Premio Excelencia",
+      "role": "Categoría Innovación",
+      "year": "2026"
+    }
+  ],
+  "expertise": [
+    {
+      "id": 1,
+      "title": "Diseño Residencial",
+      "description": "Viviendas únicas bajo estándares de lujo y confort térmico.",
+      "icon": "Home"
+    },
+    {
+      "id": 2,
+      "title": "Arquitectura Rústica",
+      "description": "Integración de materiales nobles como piedra y madera.",
+      "icon": "Paintbrush"
+    },
+    {
+      "id": 3,
+      "title": "Gestión de Obra",
+      "description": "Supervisión técnica rigurosa para garantizar la fidelidad del diseño.",
+      "icon": "ShieldCheck"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Residencia Altiplano",
+      "category": "Arquitectura Rústica Moderna",
+      "image": "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2024",
+      "result": "Optimización Térmica",
+      "location": "Lomas de Aranjuez, CBB"
+    },
+    {
+      "id": 2,
+      "title": "Centro Empresarial Aura",
+      "category": "Diseño Corporativo",
+      "image": "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2025",
+      "result": "Eficiencia Espacial",
+      "location": "Equipetrol, SCZ"
+    },
+    {
+      "id": 3,
+      "title": "Villa Los Olivos",
+      "category": "Lujo Residencial",
+      "image": "https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2023",
+      "result": "Sostenibilidad Bioclimática",
+      "location": "El Urubó, SCZ"
+    }
+    
+  ],
+  "testimonials": [
+    {
+      "name": "Ricardo G.",
+      "rating": 5,
+      "text": "La atención al detalle de Alejandro es insuperable. Mi casa es una obra de arte."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@theme inline {
+  /* 🔗 VÍNCULOS OBLIGATORIOS PARA TAILWIND V4 */
+  /* Estos mapeos permiten que @apply bg-background o text-primary funcionen correctamente[cite: 4, 9]. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  /* Fuentes dinámicas vinculadas al JSON */
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+
+  /* 🚀 ANIMACIÓN CINEMATOGRÁFICA PARA EL STRIP */
+  /* Se ha ajustado a 40s para un movimiento lento y prestigioso[cite: 13]. */
+}
+
+:root {
+  /* VALORES INICIALES (Placeholder para el Arq. Alejandro Benavidez)[cite: 10, 11] */
+  --background: #1A1A1A;
+  --foreground: #F7F4EF;
+  --primary: #0D4A45;
+  --primary-foreground: #F7F4EF;
+  --accent: #C9A96E;
+  --accent-foreground: #1A1A1A;
+  --muted: #8C8C8C;
+  --border: rgba(255, 255, 255, 0.1);
+
+  /* Fuentes base para evitar errores de renderizado inicial[cite: 11] */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    /* Mantiene la consistencia de bordes en todos los componentes[cite: 9]. */
+    border-color: var(--border);
+  }
+
+  body {
+    /* Aplica el fondo y color de texto dinámico[cite: 4, 9]. */
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    /* Garantiza que los títulos usen siempre la fuente Serif de prestigio[cite: 11]. */
+    font-family: var(--font-heading);
+    @apply tracking-tight;
+  }
+}
