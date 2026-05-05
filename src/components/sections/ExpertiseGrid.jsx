@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 import { useAppData } from '@/hooks/useAppData';
 import * as LucideIcons from "lucide-react";
 
-export const ExpertiseGrid = () => {
+export const ExpertiseGrid = ({id}) => {
   const { expertise } = useAppData();
 
   return (
-    <section className="py-24 px-6 lg:px-20 bg-background">
+    <section id={id} className="py-24 px-6 lg:px-20 bg-background">
       <div className="max-w-7xl mx-auto">
 
         <motion.div

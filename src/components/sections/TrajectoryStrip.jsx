@@ -2,7 +2,7 @@ import { useAppData } from '@/hooks/useAppData';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 
-export const TrajectoryStrip = () => {
+export const TrajectoryStrip = ({id}) => {
   const { trajectory } = useAppData();
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
@@ -29,7 +29,7 @@ export const TrajectoryStrip = () => {
 
       `}</style>
 
-      <section className="w-full bg-primary py-12 border-y border-white/10 overflow-hidden shadow-2xl relative z-20">
+      <section id={id} className="w-full bg-primary py-12 border-y border-white/10 overflow-hidden shadow-2xl relative z-20">
         <div className="relative flex max-w-full overflow-hidden">
           {/* Fade masks */}
           <div

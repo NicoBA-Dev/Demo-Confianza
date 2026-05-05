@@ -1,144 +1,119 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppData } from '@/hooks/useAppData';
 
 export const Navbar = () => {
-  const { business } = useAppData();
+  const { business, nav } = useAppData();
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const navRef = useRef(null);
+  const MENU_CLOSE_DURATION = 300;
 
-  const navLinks = [
-    { name: 'Inicio', path: '#inicio' },
-    { name: 'Equipo', path: '#equipo' },
-    { name: 'Galería', path: '#galeria' },
-    { name: 'Reseñas', path: '#resenas' },
-    { name: 'Servicios', path: '#servicios' },
-    { name: 'Ubicación', path: '#ubicacion' },
-  ];
-
-  // 🎯 Cerrar menú al hacer click fuera del navbar
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (navRef.current && !navRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
+    if (!nav?.links) return;
+
+    const handleScroll = () => {
+      const sections = nav.links
+        .map(({ href }) => ({
+          href,
+          el: document.getElementById(href.replace('#', ''))
+        }))
+        .filter(({ el }) => el !== null);
+
+      // La sección activa es la última cuyo top ya pasó el navbar (80px)
+      const active = sections.reduce((current, { href, el }) => {
+        const top = el.getBoundingClientRect().top;
+        return top <= 90 ? href : current;
+      }, sections[0]?.href ?? '');
+
+      setActiveSection(active);
     };
 
-    if (isOpen) {
-      setTimeout(() => {
-        document.addEventListener('click', handleClickOutside);
-      }, 0);
-      return () => {
-        document.removeEventListener('click', handleClickOutside);
-      };
-    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // ejecutar al montar
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [nav]);
+
+  useEffect(() => {
+    const close = (e) =>
+      navRef.current && !navRef.current.contains(e.target) && setIsOpen(false);
+    if (isOpen) document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
   }, [isOpen]);
 
-  // 🧠 Solución Nativa de Sincronización
-  const handleScroll = (e, path) => {
+  const scrollTo = (e, href) => {
     e.preventDefault();
+    const targetId = href.replace('#', '');
 
-    const targetId = path.replace('#', '');
-    const element = document.getElementById(targetId);
-
-    if (element) {
-      // 1. Calcular ANTES de cualquier cambio de estado
-      const offsetTop = element.getBoundingClientRect().top + window.scrollY - 80;
-
-      // 2. Cerrar menú
-      setIsOpen(false);
-
-      // 3. ESPERAR a que Framer Motion termine la animación (300ms) y LUEGO scroll
-      setTimeout(() => {
-        window.scrollTo({
-          top: offsetTop,
-          behavior: 'smooth'
-        });
-      }, 310); // 310ms = 300ms de la animación + 10ms buffer
-    };
-  };
-
-  
-  const handleNavClick = (e, path) => {
-    e.preventDefault();
-
-    // Extraemos solo el ID (quitamos el '#')
-    const targetId = path.replace('#', '');
-    const element = document.getElementById(targetId);
-
-    // Si la sección existe, el navegador toma el control y hace el scroll
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Finalmente, cerramos el menú
     setIsOpen(false);
+
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const targetPos = window.scrollY + el.getBoundingClientRect().top - 80;
+      window.scrollTo({ top: targetPos, behavior: 'smooth' });
+    }, MENU_CLOSE_DURATION);
   };
+
+  const NavLink = ({ link, mobile = false }) => (
+    <a
+      href={link.href}
+      onClick={(e) => scrollTo(e, link.href)}
+      className={`group relative uppercase tracking-[0.25em] transition-all duration-300 ${mobile ? 'text-[11px] py-6 border-b border-white/5 w-full block' : 'text-[10px] pb-2'
+        } ${activeSection === link.href ? 'text-accent' : 'text-foreground/50 hover:text-accent'}`}
+    >
+      {link.label}
+      <div
+        className={`absolute bottom-0 left-0 h-[1.5px] bg-accent transition-all duration-500 ease-out ${activeSection === link.href ? 'w-full' : 'w-0 group-hover:w-full'
+          }`}
+      />
+    </a>
+  );
 
   return (
-    <nav
-      ref={navRef}
-      className={`fixed top-0 z-50 w-full transition-all duration-300 backdrop-blur-lg supports-backdrop-filter:bg-background/60 ${isOpen ? 'bg-background/95 border-transparent shadow-2xl' : 'bg-background/95 border-b border-border'
-        }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 relative z-10">
+    <nav ref={navRef} className="fixed top-0 z-50 w-full bg-background border-b border-white/5 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
+        <a href="#inicio" onClick={(e) => scrollTo(e, '#inicio')} className="flex flex-col group">
+          <span className="text-sm font-heading tracking-[0.2em] uppercase text-foreground group-hover:text-accent transition-colors">
+            {business?.name}
+          </span>
+          <span className="text-[7px] uppercase tracking-[0.4em] text-accent/50 lg:hidden">
+            {business?.tagline}
+          </span>
+        </a>
 
-        {/* Logo */}
-        <Link to="/" className="text-xl font-bold tracking-tight text-primary" onClick={() => window.scrollTo(0, 0)}>
-          {business?.name || 'Demo Logo'}
-        </Link>
-
-        {/* Menú Desktop */}
-        <div className="hidden md:flex gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.path}
-              onClick={(e) => handleScroll(e, link.path)}
-              className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
-            >
-              {link.name}
-            </a>
-          ))}
+        <div className="hidden lg:flex items-center gap-10">
+          {nav?.links?.map((l) => <NavLink key={l.href} link={l} />)}
+          <button
+            onClick={(e) => scrollTo(e, '#contacto')}
+            className="ml-4 px-6 py-2 text-[9px] uppercase tracking-[0.3em] border border-accent/30 text-accent hover:bg-accent hover:text-black transition-all"
+          >
+            {nav?.cta}
+          </button>
         </div>
 
-        {/* Botón Menú Móvil */}
-        <button
-          className="md:hidden text-foreground transition-transform active:scale-95"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Abrir menú"
-        >
-          {isOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+        <button className="lg:hidden text-accent p-2" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {/* Menú Desplegable Móvil Animado */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {isOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden"
+            transition={{ duration: MENU_CLOSE_DURATION / 1000, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-full left-0 w-full bg-background border-b border-white/5 lg:hidden px-8 pb-10 flex flex-col shadow-2xl overflow-hidden"
           >
-            <div className="flex flex-col px-8 py-6 space-y-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.path}
-                  onClick={(e) => handleScroll(e, link.path)}
-                  className="group flex w-full items-center justify-between border-b border-border/50 py-4 text-lg font-medium tracking-wide text-foreground/80 transition-all hover:text-primary last:border-0"
-                >
-                  {link.name}
-                  <span className="text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                    →
-                  </span>
-                </a>
-              ))}
-            </div>
+            {nav?.links?.map((l) => <NavLink key={l.href} link={l} mobile />)}
+            <button
+              onClick={(e) => scrollTo(e, '#contacto')}
+              className="mt-8 w-full py-5 text-[10px] uppercase tracking-[0.3em] border border-accent/30 text-accent font-bold hover:bg-accent hover:text-black transition-all duration-500"
+            >
+              {nav?.cta}
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

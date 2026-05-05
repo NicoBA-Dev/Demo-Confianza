@@ -2,16 +2,16 @@ import { motion } from 'framer-motion';
 import { useAppData } from '@/hooks/useAppData';
 import { Button } from '@/components/ui/button';
 
-export const ProfessionalHero = () => {
+export const ProfessionalHero = ({ id }) => {
   const { hero, business } = useAppData();
 
   return (
-    <section className="relative h-screen w-full flex flex-col lg:flex-row items-stretch bg-background overflow-hidden">
+    <section id={id} className="relative h-screen w-full flex flex-col lg:flex-row items-stretch bg-background overflow-hidden">
 
-      {/* IMAGEN: Fondo en móvil, Lado derecho en Desktop */}
+      {/* IMAGEN: Mantiene absolute para móvil y se ajusta con -ml-px solo en desktop */}
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}
-        className="absolute inset-0 lg:relative lg:flex-1 h-full z-0 lg:order-2"
+        className="absolute inset-0 lg:relative lg:flex-1 h-full z-0 lg:order-2 lg:-ml-px"
       >
         <img
           src={hero.professional_photo}
@@ -22,8 +22,8 @@ export const ProfessionalHero = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent hidden lg:block" />
       </motion.div>
 
-      {/* TEXTO: Centrado en móvil, Lado izquierdo en Desktop */}
-      <div className="relative z-10 flex-1 px-6 lg:px-20 flex flex-col justify-center items-center lg:items-start text-center lg:text-left h-full">
+      {/* TEXTO: Mantiene su comportamiento y añade fondo sólido solo en desktop para el solapamiento */}
+      <div className="relative z-10 flex-1 px-6 lg:px-20 flex flex-col justify-center items-center lg:items-start text-center lg:text-left h-full lg:bg-background">
         <motion.span
           initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}
           className="text-accent uppercase tracking-[0.3em] text-[10px] lg:text-sm font-medium mb-4"
@@ -45,8 +45,7 @@ export const ProfessionalHero = () => {
           {business.experience_line}
         </motion.p>
 
-        {/* BOTONES: Utilizando las nuevas variantes de shadcn */}
-        <div className="flex flex-row gap-4 w-fit">
+        <div className="flex flex-row gap-4 w-fit max-sm:flex-col max-sm:w-full max-sm:items-center">
           <Button variant="proSolid">
             {hero.button_primary}
           </Button>
@@ -55,7 +54,6 @@ export const ProfessionalHero = () => {
           </Button>
         </div>
 
-        {/* Stats Sutiles */}
         {hero.stats?.length > 0 && (
           <div className="absolute bottom-10 lg:bottom-12 flex gap-6 lg:gap-10">
             {hero.stats.map((stat, i) => (

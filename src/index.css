@@ -30,6 +30,15 @@
   /* Se ha ajustado a 40s para un movimiento lento y prestigioso[cite: 13]. */
 }
 
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  /* Evita que el navegador intente hacer scroll suave por su cuenta y choque con el JS */
+  scroll-behavior: auto !important;
+}
+
 :root {
   /* VALORES INICIALES (Placeholder para el Arq. Alejandro Benavidez)[cite: 10, 11] */
   --background: #1A1A1A;
@@ -69,4 +78,9 @@
     font-family: var(--font-heading);
     @apply tracking-tight;
   }
+}
+
+a,
+button {
+  touch-action: manipulation;
 }

@@ -2,6 +2,7 @@
   "business": {
     "name": "Alejandro Benavidez",
     "specialty": "Arquitecto Certificado",
+    "tagline": "Arquitectura de Prestigio",
     "experience_line": "20 años construyendo espacios que perduran",
     "whatsapp_number": "59170000000",
     "whatsapp_message": "Hola, deseo solicitar una consulta profesional para un proyecto residencial.",
@@ -10,6 +11,35 @@
       "instagram": "https://instagram.com",
       "linkedin": "https://linkedin.com"
     }
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "Inicio",
+        "href": "#inicio"
+      },
+      {
+        "label": "Trayectoria",
+        "href": "#trayectoria"
+      },
+      {
+        "label": "Especialidades",
+        "href": "#especialidades"
+      },
+      {
+        "label": "Obras",
+        "href": "#obras"
+      },
+      {
+        "label": "Testimonios",
+        "href": "#testimonios"
+      },
+      {
+        "label": "Contacto",
+        "href": "#contacto"
+      }
+    ],
+    "cta": "Consultar Proyecto"
   },
   "theme": {
     "mode": "dark",
@@ -121,13 +151,28 @@
       "result": "Sostenibilidad Bioclimática",
       "location": "El Urubó, SCZ"
     }
-    
   ],
   "testimonials": [
     {
-      "name": "Ricardo G.",
-      "rating": 5,
-      "text": "La atención al detalle de Alejandro es insuperable. Mi casa es una obra de arte."
+      "id": 1,
+      "text": "La capacidad de Alejandro para interpretar nuestra visión rústica en un lenguaje moderno fue excepcional. Su gestión técnica nos dio total tranquilidad.",
+      "author": "Ing. Roberto Valdez",
+      "position": "CEO Grupo Industrial",
+      "project": "Centro Empresarial Aura"
+    },
+    {
+      "id": 2,
+      "text": "Un profesional que entiende que la arquitectura de lujo no es solo estética, sino eficiencia y confort térmico. Superó todas las expectativas.",
+      "author": "Dra. Elena Rocha",
+      "position": "Propietaria Residencia Altiplano",
+      "project": "Residencia Altiplano"
     }
-  ]
+  ],
+  "contact": {
+    "title": "¿Listo para materializar su visión?",
+    "subtitle": "Transformamos ideas en espacios de legado. Agende una consultoría técnica para su próximo proyecto.",
+    "email": "contacto@benavidez.arch",
+    "phone": "+591 700 00000",
+    "address": "Av. América, Edificio Empresarial, CBB"
+  }
 }

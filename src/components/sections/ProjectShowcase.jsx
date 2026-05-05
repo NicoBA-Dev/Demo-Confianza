@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { useAppData } from '@/hooks/useAppData';
 
-export const ProjectShowcase = () => {
+export const ProjectShowcase = ({id}) => {
   const { projects } = useAppData();
 
   return (
-    <section className="py-16 lg:py-24 px-4 md:px-6 lg:px-20 bg-background border-t border-white/5">      <div className="max-w-7xl mx-auto">
+    <section id={id} className="py-16 lg:py-24 px-4 md:px-6 lg:px-20 bg-background border-t border-white/5">      <div className="max-w-7xl mx-auto">
 
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 lg:mb-16 gap-4">        <motion.div
         initial={{ opacity: 0, x: -20 }}
