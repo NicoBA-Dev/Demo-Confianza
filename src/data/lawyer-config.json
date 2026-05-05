@@ -1,0 +1,178 @@
+{
+  "business": {
+    "name": "Dr. Marco Aurelio Vargas",
+    "specialty": "Derecho Corporativo y Constitucional",
+    "tagline": "Excelencia Jurídica y Resultados",
+    "experience_line": "Dos décadas de práctica legal estratégica con un historial de éxito comprobado.",
+    "whatsapp_number": "59170000000",
+    "whatsapp_message": "Hola, deseo solicitar una evaluación legal estratégica de mi caso.",
+    "location": "Cochabamba, Bolivia",
+    "socials": {
+      "instagram": "https://instagram.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "Inicio",
+        "href": "#inicio"
+      },
+      {
+        "label": "Perfil",
+        "href": "#trayectoria"
+      },
+      {
+        "label": "Servicios",
+        "href": "#especialidades"
+      },
+      {
+        "label": "Casos de Éxito",
+        "href": "#obras"
+      },
+      {
+        "label": "Testimonios",
+        "href": "#testimonios"
+      },
+      {
+        "label": "Contacto",
+        "href": "#contacto"
+      }
+    ],
+    "cta": "Evaluación Legal"
+  },
+  "theme": {
+    "mode": "dark",
+    "variables": {
+      "--background": "#0F1115",
+      "--foreground": "#E2E8F0",
+      "--primary": "#1E293B",
+      "--primary-foreground": "#F8FAFC",
+      "--accent": "#B45309",
+      "--accent-foreground": "#FFFFFF",
+      "--muted": "#64748B",
+      "--card": "#1A1D23",
+      "--border": "rgba(255, 255, 255, 0.05)",
+      "--font-heading": "'Cinzel', serif",
+      "--font-body": "'Outfit', sans-serif"
+    }
+  },
+  "seo": {
+    "title": "Dr. Marco Aurelio Vargas | Consultoría Jurídica de Élite",
+    "description": "Defensa estratégica y asesoría legal corporativa en Bolivia. Especialista en litigios de alta complejidad.",
+    "favicon_emoji": "⚖️"
+  },
+  "hero": {
+    "button_primary": "Agendar Evaluación",
+    "button_secondary": "Ver Perfil Profesional",
+    "professional_photo": "https://images.pexels.com/photos/5668774/pexels-photo-5668774.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "stats": [
+      {
+        "label": "años",
+        "value": "20"
+      },
+      {
+        "label": "casos",
+        "value": "1.2k"
+      },
+      {
+        "label": "éxito",
+        "value": "94%"
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "institution": "Colegio de Abogados CBB",
+      "role": "Miembro del Consejo Técnico",
+      "year": "2012"
+    },
+    {
+      "institution": "UMSS Cochabamba",
+      "role": "Doctorado en Ciencias Jurídicas",
+      "year": "2016"
+    },
+    {
+      "institution": "Corte Interamericana",
+      "role": "Certificación en Litigación",
+      "year": "2019"
+    },
+    {
+      "institution": "Foro Legal Andino",
+      "role": "Premio a la Excelencia Profesional",
+      "year": "2026"
+    }
+  ],
+  "expertise": [
+    {
+      "id": 1,
+      "title": "Derecho Corporativo",
+      "description": "Protección de activos y gestión de riesgos legales para empresas nacionales e internacionales.",
+      "icon": "Briefcase"
+    },
+    {
+      "id": 2,
+      "title": "Litigio Estratégico",
+      "description": "Representación técnica en procesos civiles y comerciales de alta cuantía.",
+      "icon": "Gavel"
+    },
+    {
+      "id": 3,
+      "title": "Defensa Constitucional",
+      "description": "Salvaguarda de derechos fundamentales mediante recursos de amparo y constitucionalidad.",
+      "icon": "ShieldCheck"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Reestructuración Societaria",
+      "category": "Derecho Corporativo",
+      "image": "https://images.pexels.com/photos/1181395/pexels-photo-1181395.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2024",
+      "result": "Cumplimiento 100%",
+      "location": "Torre Empresarial, CBB"
+    },
+    {
+      "id": 2,
+      "title": "Victoria en Recurso Jerárquico",
+      "category": "Defensa Constitucional",
+      "image": "https://images.pexels.com/photos/5669614/pexels-photo-5669614.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2025",
+      "result": "Fallo Inapelable",
+      "location": "Tribunal Supremo, SUCRE"
+    },
+    {
+      "id": 3,
+      "title": "Laudo Arbitral Minero",
+      "category": "Litigio de Alta Complejidad",
+      "image": "https://images.pexels.com/photos/48148/document-agreement-documents-sign-48148.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2023",
+      "result": "Resolución Favorable",
+      "location": "CAINCO, SCZ"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "text": "La lucidez estratégica del Dr. Vargas fue fundamental para el éxito de nuestra fusión. Un nivel de detalle y compromiso que rara vez se encuentra.",
+      "author": "Ing. Eduardo Prado",
+      "position": "CEO Constructora del Valle",
+      "project": "Fusión AgroIndustrial"
+    },
+    {
+      "id": 2,
+      "text": "Su defensa constitucional es metódica y contundente. Logró revertir un fallo injusto que parecía perdido. Un profesional excepcional.",
+      "author": "Dra. Marcela Guevara",
+      "position": "Directora Jurídica Institucional",
+      "project": "Recurso Constitucional"
+    }
+  ],
+  "contact": {
+    "title": "¿Necesita una solución legal sólida?",
+    "subtitle": "Análisis exhaustivo de riesgos y defensas técnicas. Agende una reunión presencial o virtual con nuestro estudio.",
+    "email": "estudio@vargas-legal.bo",
+    "phone": "+591 700 00000",
+    "address": "Calle España, Edificio Capitolio, Suite 501, CBB"
+  }
+}

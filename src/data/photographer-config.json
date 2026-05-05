@@ -1,0 +1,178 @@
+{
+  "business": {
+    "name": "Julian Velez",
+    "specialty": "Fotografía de Moda y Producto High-End",
+    "tagline": "La Estética de la Precisión",
+    "experience_line": "12 años capturando la esencia de marcas globales a través de una lente cinematográfica.",
+    "whatsapp_number": "59170000000",
+    "whatsapp_message": "Hola, Julian. Deseo solicitar una cotización para una campaña de producto/moda.",
+    "location": "Cochabamba, Bolivia",
+    "socials": {
+      "instagram": "https://instagram.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "Inicio",
+        "href": "#inicio"
+      },
+      {
+        "label": "Visión",
+        "href": "#trayectoria"
+      },
+      {
+        "label": "Expertise",
+        "href": "#especialidades"
+      },
+      {
+        "label": "Portafolio",
+        "href": "#obras"
+      },
+      {
+        "label": "Reviews",
+        "href": "#testimonios"
+      },
+      {
+        "label": "Booking",
+        "href": "#contacto"
+      }
+    ],
+    "cta": "Reservar Sesión"
+  },
+  "theme": {
+    "mode": "dark",
+    "variables": {
+      "--background": "#050505",
+      "--foreground": "#FAFAFA",
+      "--primary": "#111111",
+      "--primary-foreground": "#E5E7EB",
+      "--accent": "#D1D5DB",
+      "--accent-foreground": "#050505",
+      "--muted": "#4B5563",
+      "--card": "#0A0A0A",
+      "--border": "rgba(255, 255, 255, 0.03)",
+      "--font-heading": "'Playfair Display', serif",
+      "--font-body": "'Inter', sans-serif"
+    }
+  },
+  "seo": {
+    "title": "Julian Velez | Fotografía Comercial de Lujo",
+    "description": "Estudio de fotografía especializado en campañas de moda y bodegón de producto de alta gama en Bolivia.",
+    "favicon_emoji": "📸"
+  },
+  "hero": {
+    "button_primary": "Ver Campañas",
+    "button_secondary": "Agendar Shooting",
+    "professional_photo": "https://images.pexels.com/photos/3379934/pexels-photo-3379934.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "stats": [
+      {
+        "label": "campañas",
+        "value": "150+"
+      },
+      {
+        "label": "premios",
+        "value": "08"
+      },
+      {
+        "label": "años",
+        "value": "12"
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "institution": "Vogue Latin America",
+      "role": "Fotógrafo Colaborador",
+      "year": "2018"
+    },
+    {
+      "institution": "New York Film Academy",
+      "role": "Master en Iluminación Avanzada",
+      "year": "2020"
+    },
+    {
+      "institution": "Exposición 'Minimal'",
+      "role": "Artista Destacado",
+      "year": "2022"
+    },
+    {
+      "institution": "Global Photo Awards",
+      "role": "Mención de Honor - Producto",
+      "year": "2026"
+    }
+  ],
+  "expertise": [
+    {
+      "id": 1,
+      "title": "Editorial de Moda",
+      "description": "Narrativas visuales complejas para revistas y marcas de indumentaria de lujo.",
+      "icon": "Camera"
+    },
+    {
+      "id": 2,
+      "title": "Bodegón de Producto",
+      "description": "Iluminación técnica para resaltar texturas y acabados en joyería, relojería y cosmética.",
+      "icon": "Focus"
+    },
+    {
+      "id": 3,
+      "title": "Post-Producción High-End",
+      "description": "Retoque digital avanzado preservando la naturalidad de la piel y la fidelidad del producto.",
+      "icon": "Layers"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Chronos Luxury",
+      "category": "Bodegón de Relojería",
+      "image": "https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2024",
+      "result": "Campaña Nacional",
+      "location": "Estudio Julian Velez"
+    },
+    {
+      "id": 2,
+      "title": "Velvet Noir",
+      "category": "Editorial de Moda",
+      "image": "https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2025",
+      "result": "Publicado en Revista",
+      "location": "Salar de Uyuni, Bolivia"
+    },
+    {
+      "id": 3,
+      "title": "Aura Fragrance",
+      "category": "Fotografía de Producto",
+      "image": "https://images.pexels.com/photos/1961795/pexels-photo-1961795.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "year": "2023",
+      "result": "Lanzamiento Digital",
+      "location": "Estudio Julian Velez"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "text": "La atención al detalle de Julian es obsesiva. Logró capturar el brillo de nuestras joyas de una forma que nunca antes habíamos visto.",
+      "author": "Isabella Conti",
+      "position": "Directora Creativa - Joyería Aura",
+      "project": "Colección Verano"
+    },
+    {
+      "id": 2,
+      "text": "Trabajar con Julian es garantía de profesionalismo. Sus esquemas de iluminación son arte puro.",
+      "author": "Mateo Rossi",
+      "position": "Editor de Moda",
+      "project": "Editorial Velvet"
+    }
+  ],
+  "contact": {
+    "title": "¿Tiene una visión que capturar?",
+    "subtitle": "Colaboremos para crear imágenes que trasciendan. Disponibilidad para proyectos nacionales e internacionales.",
+    "email": "studio@julianvelez.com",
+    "phone": "+591 700 00000",
+    "address": "Calle Tarija, Distrito de Arte, CBB"
+  }
+}
