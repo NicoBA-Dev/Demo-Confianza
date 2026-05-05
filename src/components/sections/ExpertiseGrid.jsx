@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useAppData } from '@/hooks/useAppData';
 import * as LucideIcons from "lucide-react";
 
+const PRO_EASE = [0.22, 1, 0.36, 1];
+
 export const ExpertiseGrid = ({id}) => {
   const { expertise } = useAppData();
 
@@ -12,8 +14,8 @@ export const ExpertiseGrid = ({id}) => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: PRO_EASE }}
           className="mb-16 text-center lg:text-left"
         >
           <h2 className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-3">
@@ -31,15 +33,14 @@ export const ExpertiseGrid = ({id}) => {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.12, ease: 'easeOut' }}
+                initial={{ opacity: 0, y: 30, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.8, delay: index * 0.15, ease: PRO_EASE }}
                 whileHover={{ y: -5 }}
                 className="group relative p-10 border border-white/5 bg-card/30 overflow-hidden cursor-default"
               >
                 <div className="relative z-10">
-
                   <div className="text-accent mb-8">
                     {Icon && <Icon size={36} strokeWidth={1.5} />}
                   </div>
@@ -48,7 +49,14 @@ export const ExpertiseGrid = ({id}) => {
                     {item.title}
                   </h3>
 
-                  <div className="h-[1px] w-8 bg-accent/40 mb-4" />
+                  {/* Línea animada */}
+                  <motion.div 
+                    initial={{ width: 0 }}
+                    whileInView={{ width: "2rem" }} /* w-8 = 2rem */
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: (index * 0.15) + 0.3, ease: PRO_EASE }}
+                    className="h-[1px] bg-accent/40 mb-4" 
+                  />
 
                   <p className="text-foreground/60 font-body leading-relaxed text-sm">
                     {item.description}
@@ -66,7 +74,6 @@ export const ExpertiseGrid = ({id}) => {
             );
           })}
         </div>
-
       </div>
     </section>
   );

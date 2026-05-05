@@ -1,4 +1,7 @@
 import { useAppData } from '@/hooks/useAppData';
+import { motion } from 'framer-motion';
+
+const PRO_EASE = [0.22, 1, 0.36, 1];
 
 const Icons = {
   Instagram: () => (
@@ -30,16 +33,28 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 md:mb-24">
 
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.8, ease: PRO_EASE }}
+            className="flex flex-col items-center sm:items-start text-center sm:text-left"
+          >
             <h3 className="text-base md:text-lg font-heading uppercase tracking-[0.2em] text-foreground mb-3">{business?.name}</h3>
             <p className="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-accent mb-6">{business?.tagline}</p>
             <div className="flex gap-5 text-foreground/40">
               <a href={business?.socials?.instagram} target="_blank" className="hover:text-accent transition-all duration-300 transform hover:scale-110"><Icons.Instagram /></a>
               <a href={business?.socials?.linkedin} target="_blank" className="hover:text-accent transition-all duration-300 transform hover:scale-110"><Icons.Linkedin /></a>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.8, delay: 0.1, ease: PRO_EASE }}
+            className="flex flex-col items-center sm:items-start text-center sm:text-left"
+          >
             <h4 className="text-[10px] uppercase tracking-[0.3em] text-foreground/20 mb-8">Navegación</h4>
             <ul className="space-y-4">
               {nav?.links?.map((link) => (
@@ -48,21 +63,33 @@ export const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          <div className="sm:col-span-2 flex flex-col items-center sm:items-start lg:items-end text-center sm:text-left lg:text-right">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: PRO_EASE }}
+            className="sm:col-span-2 flex flex-col items-center sm:items-start lg:items-end text-center sm:text-left lg:text-right"
+          >
             <h4 className="text-[10px] uppercase tracking-[0.3em] text-foreground/20 mb-8">Estudio Principal</h4>
             <div className="flex items-center justify-center lg:justify-end gap-3 text-foreground/70 mb-4">
               <span className="text-accent shrink-0"><Icons.MapPin /></span>
               <span className="text-sm tracking-wide">{business?.location}</span>
             </div>
             <p className="text-xs text-foreground/40 max-w-xs leading-relaxed">Arquitectura de alta gama y gestión técnica de proyectos con estándares internacionales.</p>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6 text-center md:text-left">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.4, ease: PRO_EASE }}
+          className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6 text-center md:text-left"
+        >
           <p className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-foreground/20">© {currentYear} {business?.name} — Arquitectura de Prestigio</p>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

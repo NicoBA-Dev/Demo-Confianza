@@ -3,6 +3,8 @@ import { useAppData } from '@/hooks/useAppData';
 import { Button } from '@/components/ui/button';
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 
+const PRO_EASE = [0.22, 1, 0.36, 1];
+
 export const ContactCTA = ({id}) => {
   const { contact, business } = useAppData();
 
@@ -22,10 +24,10 @@ export const ContactCTA = ({id}) => {
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start gap-10 lg:gap-16">
         
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -15 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.9, ease: PRO_EASE }}
           className="flex-1 w-full text-center lg:text-left"
         >
           <h2 className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-4">Contacto</h2>
@@ -36,7 +38,6 @@ export const ContactCTA = ({id}) => {
             {contact.subtitle}
           </p>
           
-          {/* CORRECCIÓN: items-center para celular, lg:items-start para escritorio */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-center lg:items-start lg:justify-start">
             <Button variant="proSolid">Iniciar Proyecto</Button>
             <Button variant="proOutline">Ver Portafolio</Button>
@@ -44,10 +45,10 @@ export const ContactCTA = ({id}) => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
+          initial={{ opacity: 0, x: 15 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.9, ease: PRO_EASE, delay: 0.2 }}
           className="flex-1 w-full border border-white/5 bg-card/30 p-6 md:p-8 lg:p-12"
         >
           <div className="space-y-6 md:space-y-7">
@@ -75,7 +76,6 @@ export const ContactCTA = ({id}) => {
             ))}
           </div>
         </motion.div>
-
       </div>
     </section>
   );

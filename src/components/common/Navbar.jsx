@@ -3,6 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppData } from '@/hooks/useAppData';
 
+const PRO_EASE = [0.22, 1, 0.36, 1];
+
 export const Navbar = () => {
   const { business, nav } = useAppData();
   const [isOpen, setIsOpen] = useState(false);
@@ -21,7 +23,6 @@ export const Navbar = () => {
         }))
         .filter(({ el }) => el !== null);
 
-      // La sección activa es la última cuyo top ya pasó el navbar (80px)
       const active = sections.reduce((current, { href, el }) => {
         const top = el.getBoundingClientRect().top;
         return top <= 90 ? href : current;
@@ -31,7 +32,7 @@ export const Navbar = () => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // ejecutar al montar
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, [nav]);
 
@@ -72,7 +73,13 @@ export const Navbar = () => {
   );
 
   return (
-    <nav ref={navRef} className="fixed top-0 z-50 w-full bg-background border-b border-white/5 py-4">
+    <motion.nav
+      initial={{ y: "-100%", opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: PRO_EASE }}
+      ref={navRef}
+      className="fixed top-0 z-50 w-full bg-background border-b border-white/5 py-4"
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
         <a href="#inicio" onClick={(e) => scrollTo(e, '#inicio')} className="flex flex-col group">
           <span className="text-sm font-heading tracking-[0.2em] uppercase text-foreground group-hover:text-accent transition-colors">
@@ -104,7 +111,7 @@ export const Navbar = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: MENU_CLOSE_DURATION / 1000, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: MENU_CLOSE_DURATION / 1000, ease: PRO_EASE }}
             className="absolute top-full left-0 w-full bg-background border-b border-white/5 lg:hidden px-8 pb-10 flex flex-col shadow-2xl overflow-hidden"
           >
             {nav?.links?.map((l) => <NavLink key={l.href} link={l} mobile />)}
@@ -117,6 +124,6 @@ export const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </motion.nav>
   );
 };

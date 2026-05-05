@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { useAppData } from '@/hooks/useAppData';
 
+const PRO_EASE = [0.22, 1, 0.36, 1];
+
 export const WhatsAppBtn = () => {
   const { business } = useAppData();
 
@@ -16,10 +18,11 @@ export const WhatsAppBtn = () => {
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg hover:bg-[#20b858] transition-colors"
-      initial={{ scale: 0, opacity: 0 }}
+      initial={{ scale: 0.8, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
+      transition={{ duration: 0.8, ease: PRO_EASE, delay: 1 }} // Entra después de que carga el Hero
+      whileHover={{ scale: 1.05, transition: { duration: 0.3, ease: PRO_EASE } }}
+      whileTap={{ scale: 0.95 }}
       aria-label="Contactar por WhatsApp"
     >
       <svg

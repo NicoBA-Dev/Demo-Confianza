@@ -2,7 +2,9 @@ import { useAppData } from '@/hooks/useAppData';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 
-export const TrajectoryStrip = ({id}) => {
+const PRO_EASE = [0.22, 1, 0.36, 1];
+
+export const TrajectoryStrip = ({ id }) => {
   const { trajectory } = useAppData();
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
@@ -30,7 +32,14 @@ export const TrajectoryStrip = ({id}) => {
       `}</style>
 
       <section id={id} className="w-full bg-primary py-12 border-y border-white/10 overflow-hidden shadow-2xl relative z-20">
-        <div className="relative flex max-w-full overflow-hidden">
+        {/* Envolvemos el contenido en un motion.div para la entrada inicial */}
+        <motion.div
+          className="relative flex max-w-full overflow-hidden"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 1.2, ease: PRO_EASE }}
+        >
           {/* Fade masks */}
           <div
             className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
@@ -74,7 +83,7 @@ export const TrajectoryStrip = ({id}) => {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
     </>
   );
