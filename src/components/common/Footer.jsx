@@ -89,6 +89,7 @@ export const Footer = () => {
           className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6 text-center md:text-left"
         >
           <p className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-foreground/20">© {currentYear} {business?.name} — {business?.tagline}</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-foreground/40">Hecho por <a href="https://aitrume.com/" target="_blank" rel="noopener" className="text-accent hover:underline">Aitrume</a></p>
         </motion.div>
       </div>
     </footer>
