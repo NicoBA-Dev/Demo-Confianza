@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 const PRO_EASE = [0.22, 1, 0.36, 1];
 
 export const TestimonialSlider = ({ id }) => {
-  const { testimonials } = useAppData();
+  const { testimonials, texts } = useAppData();
   const [index, setIndex] = useState(0);
 
   if (!testimonials?.length) return null;
@@ -36,7 +36,7 @@ export const TestimonialSlider = ({ id }) => {
         transition={{ duration: 0.8, ease: PRO_EASE }}
       >
         <p className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-10 lg:mb-16 text-center">
-          Testimonios
+          {texts.testimonials_label}
         </p>
 
         <div className="min-h-[140px] md:min-h-[180px] flex items-center">

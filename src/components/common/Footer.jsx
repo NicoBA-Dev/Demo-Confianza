@@ -16,7 +16,7 @@ const Icons = {
 };
 
 export const Footer = () => {
-  const { business, nav } = useAppData();
+  const { business, nav, texts } = useAppData();
   const currentYear = new Date().getFullYear();
 
   const scrollTo = (e, href) => {
@@ -55,7 +55,7 @@ export const Footer = () => {
             transition={{ duration: 0.8, delay: 0.1, ease: PRO_EASE }}
             className="flex flex-col items-center sm:items-start text-center sm:text-left"
           >
-            <h4 className="text-[10px] uppercase tracking-[0.3em] text-foreground/20 mb-8">Navegación</h4>
+            <h4 className="text-[10px] uppercase tracking-[0.3em] text-foreground/20 mb-8">{texts.footer.nav_title}</h4>
             <ul className="space-y-4">
               {nav?.links?.map((link) => (
                 <li key={link.href}>
@@ -72,12 +72,12 @@ export const Footer = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: PRO_EASE }}
             className="sm:col-span-2 flex flex-col items-center sm:items-start lg:items-end text-center sm:text-left lg:text-right"
           >
-            <h4 className="text-[10px] uppercase tracking-[0.3em] text-foreground/20 mb-8">Estudio Principal</h4>
+            <h4 className="text-[10px] uppercase tracking-[0.3em] text-foreground/20 mb-8">{texts.footer.office_title}</h4>
             <div className="flex items-center justify-center lg:justify-end gap-3 text-foreground/70 mb-4">
               <span className="text-accent shrink-0"><Icons.MapPin /></span>
               <span className="text-sm tracking-wide">{business?.location}</span>
             </div>
-            <p className="text-xs text-foreground/40 max-w-xs leading-relaxed">Arquitectura de alta gama y gestión técnica de proyectos con estándares internacionales.</p>
+            <p className="text-xs text-foreground/40 max-w-xs leading-relaxed">{texts.footer.description}</p>
           </motion.div>
         </div>
 
@@ -88,7 +88,7 @@ export const Footer = () => {
           transition={{ duration: 1, delay: 0.4, ease: PRO_EASE }}
           className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6 text-center md:text-left"
         >
-          <p className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-foreground/20">© {currentYear} {business?.name} — Arquitectura de Prestigio</p>
+          <p className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-foreground/20">© {currentYear} {business?.name} — {business?.tagline}</p>
         </motion.div>
       </div>
     </footer>

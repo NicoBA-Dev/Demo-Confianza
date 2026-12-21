@@ -174,5 +174,31 @@
     "email": "estudio@vargas-legal.bo",
     "phone": "+591 700 00000",
     "address": "Calle España, Edificio Capitolio, Suite 501, CBB"
+  },
+  "texts": {
+    "expertise": {
+      "eyebrow": "Áreas de práctica",
+      "title": "Nuestros servicios legales"
+    },
+    "projects": {
+      "eyebrow": "Trayectoria comprobada",
+      "title": "Casos de éxito",
+      "link": "Ver todos los casos"
+    },
+    "testimonials_label": "Testimonios",
+    "contact": {
+      "eyebrow": "Contacto",
+      "primary_button": "Agendar evaluación",
+      "secondary_button": "Ver casos de éxito",
+      "email_label": "Correo profesional",
+      "phone_label": "Teléfono directo",
+      "address_label": "Despacho",
+      "whatsapp_value": "Consulta rápida"
+    },
+    "footer": {
+      "nav_title": "Navegación",
+      "office_title": "Despacho principal",
+      "description": "Asesoría legal corporativa, litigios y defensa constitucional en Bolivia."
+    }
   }
 }

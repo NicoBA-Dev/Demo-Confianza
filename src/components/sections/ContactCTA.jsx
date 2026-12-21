@@ -6,17 +6,17 @@ import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 const PRO_EASE = [0.22, 1, 0.36, 1];
 
 export const ContactCTA = ({id}) => {
-  const { contact, business } = useAppData();
+  const { contact, business, texts } = useAppData();
 
   if (!contact) return null;
 
   const whatsappUrl = `https://wa.me/${business?.whatsapp_number}?text=${encodeURIComponent(business?.whatsapp_message ?? '')}`;
 
   const items = [
-    { icon: Mail, label: 'Email Profesional', value: contact.email, href: `mailto:${contact.email}` },
-    { icon: Phone, label: 'Teléfono Directo', value: contact.phone, href: `tel:${contact.phone}` },
-    { icon: MapPin, label: 'Estudio', value: contact.address, href: null },
-    { icon: MessageCircle, label: 'WhatsApp', value: 'Consulta rápida', href: whatsappUrl },
+    { icon: Mail, label: texts.contact.email_label, value: contact.email, href: `mailto:${contact.email}` },
+    { icon: Phone, label: texts.contact.phone_label, value: contact.phone, href: `tel:${contact.phone}` },
+    { icon: MapPin, label: texts.contact.address_label, value: contact.address, href: null },
+    { icon: MessageCircle, label: 'WhatsApp', value: texts.contact.whatsapp_value, href: whatsappUrl },
   ];
 
   return (
@@ -30,7 +30,7 @@ export const ContactCTA = ({id}) => {
           transition={{ duration: 0.9, ease: PRO_EASE }}
           className="flex-1 w-full text-center lg:text-left"
         >
-          <h2 className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-4">Contacto</h2>
+          <h2 className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-4">{texts.contact.eyebrow}</h2>
           <p className="text-2xl md:text-3xl lg:text-5xl font-heading text-foreground mb-6 leading-tight">
             {contact.title}
           </p>
@@ -39,8 +39,8 @@ export const ContactCTA = ({id}) => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-center lg:items-start lg:justify-start">
-            <Button variant="proSolid">Iniciar Proyecto</Button>
-            <Button variant="proOutline">Ver Portafolio</Button>
+            <Button variant="proSolid">{texts.contact.primary_button}</Button>
+            <Button variant="proOutline">{texts.contact.secondary_button}</Button>
           </div>
         </motion.div>
 

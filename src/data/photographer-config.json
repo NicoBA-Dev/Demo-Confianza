@@ -1,7 +1,7 @@
 {
   "business": {
     "name": "Julian Velez",
-    "specialty": "Fotografía de Moda y Producto High-End",
+    "specialty": "Fotografía de Moda y Producto de Alta Gama",
     "tagline": "La Estética de la Precisión",
     "experience_line": "12 años capturando la esencia de marcas globales a través de una lente cinematográfica.",
     "whatsapp_number": "59170000000",
@@ -23,7 +23,7 @@
         "href": "#trayectoria"
       },
       {
-        "label": "Expertise",
+        "label": "Especialidades",
         "href": "#especialidades"
       },
       {
@@ -31,11 +31,11 @@
         "href": "#obras"
       },
       {
-        "label": "Reviews",
+        "label": "Testimonios",
         "href": "#testimonios"
       },
       {
-        "label": "Booking",
+        "label": "Contacto",
         "href": "#contacto"
       }
     ],
@@ -64,7 +64,7 @@
   },
   "hero": {
     "button_primary": "Ver Campañas",
-    "button_secondary": "Agendar Shooting",
+    "button_secondary": "Agendar Sesión",
     "professional_photo": "https://images.pexels.com/photos/3379934/pexels-photo-3379934.jpeg?auto=compress&cs=tinysrgb&w=1600",
     "stats": [
       {
@@ -89,7 +89,7 @@
     },
     {
       "institution": "New York Film Academy",
-      "role": "Master en Iluminación Avanzada",
+      "role": "Máster en Iluminación Avanzada",
       "year": "2020"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "id": 3,
-      "title": "Post-Producción High-End",
+      "title": "Posproducción Profesional",
       "description": "Retoque digital avanzado preservando la naturalidad de la piel y la fidelidad del producto.",
       "icon": "Layers"
     }
@@ -174,5 +174,31 @@
     "email": "studio@julianvelez.com",
     "phone": "+591 700 00000",
     "address": "Calle Tarija, Distrito de Arte, CBB"
+  },
+  "texts": {
+    "expertise": {
+      "eyebrow": "Especialidades",
+      "title": "Lo que fotografío"
+    },
+    "projects": {
+      "eyebrow": "Portafolio",
+      "title": "Campañas destacadas",
+      "link": "Ver todas las campañas"
+    },
+    "testimonials_label": "Testimonios",
+    "contact": {
+      "eyebrow": "Contacto",
+      "primary_button": "Agendar sesión",
+      "secondary_button": "Ver portafolio",
+      "email_label": "Correo profesional",
+      "phone_label": "Teléfono directo",
+      "address_label": "Estudio",
+      "whatsapp_value": "Cotización rápida"
+    },
+    "footer": {
+      "nav_title": "Navegación",
+      "office_title": "Estudio principal",
+      "description": "Fotografía de moda y producto de alta gama para marcas en Bolivia y el exterior."
+    }
   }
 }

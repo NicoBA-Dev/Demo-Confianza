@@ -69,7 +69,7 @@
     "stats": [
       {
         "label": "años",
-        "value": "18"
+        "value": "20"
       },
       {
         "label": "obras",
@@ -89,7 +89,7 @@
     },
     {
       "institution": "UPB Cochabamba",
-      "role": "Master en Diseño Residencial",
+      "role": "Máster en Diseño Residencial",
       "year": "2015"
     },
     {
@@ -174,5 +174,31 @@
     "email": "contacto@benavidez.arch",
     "phone": "+591 700 00000",
     "address": "Av. América, Edificio Empresarial, CBB"
+  },
+  "texts": {
+    "expertise": {
+      "eyebrow": "Especialidades",
+      "title": "Pilares de excelencia"
+    },
+    "projects": {
+      "eyebrow": "Portafolio",
+      "title": "Obras destacadas",
+      "link": "Ver todos los proyectos"
+    },
+    "testimonials_label": "Testimonios",
+    "contact": {
+      "eyebrow": "Contacto",
+      "primary_button": "Iniciar proyecto",
+      "secondary_button": "Ver portafolio",
+      "email_label": "Correo profesional",
+      "phone_label": "Teléfono directo",
+      "address_label": "Estudio",
+      "whatsapp_value": "Consulta rápida"
+    },
+    "footer": {
+      "nav_title": "Navegación",
+      "office_title": "Estudio principal",
+      "description": "Arquitectura de alta gama y gestión técnica de proyectos con estándares internacionales."
+    }
   }
 }

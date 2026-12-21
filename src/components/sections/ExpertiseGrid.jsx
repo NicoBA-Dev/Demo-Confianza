@@ -5,7 +5,7 @@ import * as LucideIcons from "lucide-react";
 const PRO_EASE = [0.22, 1, 0.36, 1];
 
 export const ExpertiseGrid = ({id}) => {
-  const { expertise } = useAppData();
+  const { expertise, texts } = useAppData();
 
   return (
     <section id={id} className="py-24 px-6 lg:px-20 bg-background">
@@ -19,10 +19,10 @@ export const ExpertiseGrid = ({id}) => {
           className="mb-16 text-center lg:text-left"
         >
           <h2 className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-3">
-            Especialidades
+            {texts.expertise.eyebrow}
           </h2>
           <p className="text-4xl lg:text-5xl font-heading text-foreground">
-            Pilares de Excelencia
+            {texts.expertise.title}
           </p>
         </motion.div>
 

@@ -1,21 +1,10 @@
 import { useEffect, useState } from 'react';
-import architectConfig from '@/data/architect-config.json';
-import lawyerConfig from '@/data/lawyer-config.json';
-import photographerConfig from '@/data/photographer-config.json';
-
-// Importar otros configs si existen...
+import { niches, defaultNiche } from '@/data/niches';
 
 export const useAppData = () => {
   const [data] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-    const demoType = params.get('demo');
-
-    // Mantenemos la lógica de carga por parámetro URL
-    if (demoType === 'arquitecto') return architectConfig;
-    if (demoType === 'abogado') return lawyerConfig;
-    if (demoType === 'fotografo') return photographerConfig;
-
-    return architectConfig; // Default por ahora
+    const demoType = new URLSearchParams(window.location.search).get('demo');
+    return Object.hasOwn(niches, demoType) ? niches[demoType] : niches[defaultNiche];
   });
 
   useEffect(() => {

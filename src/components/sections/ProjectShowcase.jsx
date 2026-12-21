@@ -4,7 +4,7 @@ import { useAppData } from '@/hooks/useAppData';
 const PRO_EASE = [0.22, 1, 0.36, 1];
 
 export const ProjectShowcase = ({id}) => {
-  const { projects } = useAppData();
+  const { projects, texts } = useAppData();
 
   return (
     <section id={id} className="py-16 lg:py-24 px-4 md:px-6 lg:px-20 bg-background border-t border-white/5">
@@ -16,11 +16,11 @@ export const ProjectShowcase = ({id}) => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.8, ease: PRO_EASE }}
           >
-            <h2 className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-2">Portafolio</h2>
-            <p className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground">Obras Destacadas</p>
+            <h2 className="text-accent uppercase tracking-[0.3em] text-xs font-medium mb-2">{texts.projects.eyebrow}</h2>
+            <p className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground">{texts.projects.title}</p>
           </motion.div>
           <a href="#" className="flex items-center gap-2 text-sm text-foreground/50 hover:text-accent transition-colors duration-300 uppercase tracking-widest font-body">
-            Ver todos los proyectos <span>→</span>
+            {texts.projects.link} <span>→</span>
           </a>
         </div>
 
